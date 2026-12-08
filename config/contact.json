@@ -1,0 +1,25 @@
+{
+  "_help": "Sends by opening the visitor's email app with everything filled in (mailto). 'otherOption' is the request choice that shows a text box so they can type their own.",
+  "uuid": "959fec49-d3fc-4038-a5bf-9b612cdf862d",
+  "type": "contact",
+  "label": "CONTACT",
+  "title": "Say hi",
+  "subtitle": "Pick a request type, write your message, and hit send. It opens your email app with everything filled in.",
+  "toEmail": "aidankadrovic2@gmail.com",
+  "requestLabel": "Request",
+  "requestOptions": [
+    "Collab",
+    "Video Idea",
+    "Game Idea",
+    "Other..."
+  ],
+  "otherOption": "Other...",
+  "otherPlaceholder": "Type your request",
+  "subjectLabel": "Subject",
+  "subjectPlaceholder": "What is this about?",
+  "messageLabel": "Message",
+  "messagePlaceholder": "Write your message here",
+  "buttonText": "Send",
+  "statusOpening": "Opening your email app...",
+  "statusFallback": "Nothing opened? Email me directly at"
+}
