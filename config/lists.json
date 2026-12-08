@@ -25,6 +25,11 @@
       "name": "FAQ",
       "uuid": "43237d7a-aa87-4ccf-ac88-2febe9b4a1ad",
       "file": "config/faq.json"
+    },
+    {
+      "name": "Contact",
+      "uuid": "959fec49-d3fc-4038-a5bf-9b612cdf862d",
+      "file": "config/contact.json"
     }
   ]
 }
