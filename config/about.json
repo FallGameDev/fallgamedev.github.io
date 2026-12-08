@@ -1,0 +1,39 @@
+{
+  "_help": "In a stat value, {{tools}} becomes the number of toolbox items and {{leaves}} becomes the live leaf score.",
+  "uuid": "b90d8edf-5f80-4422-bfc7-f90d28c53a38",
+  "type": "about",
+  "label": "ABOUT",
+  "title": "Hi, I'm Aidan",
+  "subtitle": "",
+  "paragraphs": [
+    "I make games under the name <b>FallGameDev</b> and run a tiny studio called <b>Here Studios</b>.",
+    "I learn by building. If a game makes me think \"how did they do that?\", I usually end up remaking it in a browser tab until I figure it out.",
+    "I've bounced between <b>Roblox, GameMaker</b> and the web, and the web is where most of my stuff lives now: one file, no installs, just click and play."
+  ],
+  "stats": [
+    {
+      "label": "Class",
+      "value": "Indie Dev / YouTuber"
+    },
+    {
+      "label": "Studio",
+      "value": "Here Studios"
+    },
+    {
+      "label": "Engines unlocked",
+      "value": "{{tools}}"
+    },
+    {
+      "label": "Studio cats",
+      "value": "Lucky & Nugget"
+    },
+    {
+      "label": "Leaves collected",
+      "value": "{{leaves}}"
+    },
+    {
+      "label": "Bugs fixed",
+      "value": "yes"
+    }
+  ]
+}

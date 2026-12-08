@@ -1,0 +1,106 @@
+{
+  "_help": "Leaf colors change by season. Each color is [main, dark]. 'months' are 1-12. timezone uses IANA names. Add ?season=winter to the page url to preview one.",
+  "timezone": "America/New_York",
+  "seasons": {
+    "spring": {
+      "months": [
+        3,
+        4,
+        5
+      ],
+      "colors": [
+        [
+          "#7ddf64",
+          "#2d7a2a"
+        ],
+        [
+          "#a8e86b",
+          "#3a8a2c"
+        ],
+        [
+          "#4fc96b",
+          "#1f6b36"
+        ],
+        [
+          "#c5f08a",
+          "#4c8f2a"
+        ]
+      ]
+    },
+    "summer": {
+      "months": [
+        6,
+        7,
+        8
+      ],
+      "colors": [
+        [
+          "#c6e03a",
+          "#5c7a12"
+        ],
+        [
+          "#b5d334",
+          "#4d6b10"
+        ],
+        [
+          "#d9e860",
+          "#6b8512"
+        ],
+        [
+          "#a3c93a",
+          "#456010"
+        ]
+      ]
+    },
+    "fall": {
+      "months": [
+        9,
+        10,
+        11
+      ],
+      "colors": [
+        [
+          "#ffb347",
+          "#8a3e12"
+        ],
+        [
+          "#e2572b",
+          "#6b200f"
+        ],
+        [
+          "#c7362f",
+          "#5a1410"
+        ],
+        [
+          "#ffd166",
+          "#8a6012"
+        ]
+      ]
+    },
+    "winter": {
+      "months": [
+        12,
+        1,
+        2
+      ],
+      "colors": [
+        [
+          "#ffffff",
+          "#9fb8d0"
+        ],
+        [
+          "#e8f1fa",
+          "#8aa3bd"
+        ],
+        [
+          "#f4f8fc",
+          "#a9bdd1"
+        ],
+        [
+          "#d6e4f0",
+          "#7d97b0"
+        ]
+      ]
+    }
+  }
+}

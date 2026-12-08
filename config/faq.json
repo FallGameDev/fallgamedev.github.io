@@ -1,0 +1,43 @@
+{
+  "_help": "openQ is optional: the question text switches to it while the answer is open. Answers can include links (HTML is allowed).",
+  "uuid": "43237d7a-aa87-4ccf-ac88-2febe9b4a1ad",
+  "type": "faq",
+  "label": "FAQ",
+  "title": "FAQ",
+  "subtitle": "Stuff people ask me. Click a question to open it.",
+  "items": [
+    {
+      "q": "Do you use AI?",
+      "a": "Yep, as a helper for code and fixing bugs. The ideas, the art, the characters and the final calls are all mine."
+    },
+    {
+      "q": "How old are you?",
+      "openQ": "ARE YOU SUPER DUPER AWESOME AND COOL?!?!?",
+      "a": "Yes."
+    },
+    {
+      "q": "Are you family friendly?",
+      "a": "Mostly. The games are fine for pretty much everyone. Rage clips can get a little loud."
+    },
+    {
+      "q": "How can I contact you?",
+      "a": "Message me on <a href=\"https://www.youtube.com/@FallGameDev\" target=\"_blank\" rel=\"noopener\">YouTube</a> or email me at <a href=\"mailto:fallgamedev@proton.me\">fallgamedev@proton.me</a>."
+    },
+    {
+      "q": "What do you use to edit your videos?",
+      "a": "Canva. Quick, easy, and it gets the job done."
+    },
+    {
+      "q": "Are your games free?",
+      "a": "Yep. Everything in the Games section runs right in your browser. No downloads, no paying."
+    },
+    {
+      "q": "What do you make your games with?",
+      "a": "Mostly plain HTML, CSS and JavaScript, plus Roblox Studio and GameMaker. Check the Toolbox section for the full list."
+    },
+    {
+      "q": "Can I suggest a game idea?",
+      "a": "Sure! Send it to me on <a href=\"https://www.youtube.com/@FallGameDev\" target=\"_blank\" rel=\"noopener\">YouTube</a>. No promises, but I read them."
+    }
+  ]
+}

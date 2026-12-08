@@ -1,0 +1,34 @@
+{
+  "_help": "Text may include simple HTML like <b>bold</b>. A button can use 'tab' (a tab name from lists.json) to scroll to it, or 'href' for any link.",
+  "titleWord": "FallGameDev",
+  "highlightedLetters": 4,
+  "typedLines": [
+    "I make <b>browser games</b>.",
+    "I remake games to learn <b>how they work</b>.",
+    "I record myself <b>playing</b> games.",
+    "I ship. <b>Eventually.</b>"
+  ],
+  "buttons": [
+    {
+      "text": "See the games ↓",
+      "tab": "Games",
+      "style": "main"
+    },
+    {
+      "text": "GitHub ↗",
+      "href": "https://github.com/FallGameDev",
+      "style": "ghost",
+      "external": true
+    }
+  ],
+  "hint": "psst: click the falling leaves. or try <kbd>↑↑↓↓←→←→BA</kbd>",
+  "ticker": [
+    "GAMEMAKER",
+    "ROBLOX",
+    "HTML / CSS / JS",
+    "SUPABASE",
+    "AI APIS",
+    "BONELAB",
+    "SINGLE FILE GAMES"
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "_help": "status: play, dev, proto, na. art: img (uses src), emoji (cycles clickerFaces), bob (Bob AI logo). Use \"\" for link if there is nothing to link yet.",
+  "uuid": "b5945232-5b2e-4753-b448-385d61c9276d",
+  "type": "games",
+  "label": "GAMES",
+  "title": "Stuff I've built",
+  "subtitle": "A fried rice horror franchise, a clicker with way too many features, a geometry dash temu china ripoff, and way more.",
+  "statusText": {
+    "play": "PLAYABLE",
+    "dev": "IN DEV",
+    "proto": "PROTOTYPE",
+    "na": "Discontinued"
+  },
+  "clickerFaces": [
+    "😀",
+    "😎",
+    "🤑",
+    "😂",
+    "🤯",
+    "🥳",
+    "😤",
+    "🤩",
+    "😴",
+    "🤓",
+    "😈",
+    "🫠"
+  ],
+  "items": [
+    {
+      "title": "Fried Rice at Eddie's",
+      "label": "Scratch to HTML",
+      "status": "play",
+      "desc": "My own 4-game franchise. Watch the cameras, keep an eye on Eddy, Cheddy, Weddy and Endo, and survive the night.",
+      "link": "https://fallgamedev.github.io/frae",
+      "linkText": "Play it",
+      "art": "img",
+      "src": "images/eddie.png",
+      "bg": [
+        "#c7362f",
+        "#5c1f1a"
+      ]
+    },
+    {
+      "title": "The Clicker Game!",
+      "label": "HTML / JS + Supabase",
+      "status": "play",
+      "desc": "A clicker with accounts, leaderboards, live chat, a weekly limited shop, bouncing DVD logos, and mod support.",
+      "link": "https://fallgamedev.github.io/clicker",
+      "linkText": "Play it",
+      "art": "emoji",
+      "bg": [
+        "#2bd1c4",
+        "#127a74"
+      ]
+    },
+    {
+      "title": "Bob AI",
+      "label": "HTML / JS + Supabase",
+      "status": "na",
+      "desc": "A no-download AI helper that answers from the PDFs and links you give it. Sign in and start asking.",
+      "link": "https://fallgamedev.github.io/bob-ai",
+      "linkText": "Leaving soon.",
+      "art": "bob",
+      "bg": [
+        "#4b5a6b",
+        "#1f2833"
+      ]
+    },
+    {
+      "title": "Pop Dash",
+      "label": "HTML / JS + Supabase",
+      "status": "play",
+      "desc": "A geometry dash clone with lots of new songs.",
+      "link": "https://fallgamedev.github.io/pop-dash",
+      "linkText": "Play it",
+      "art": "img",
+      "src": "https://raw.githubusercontent.com/FallGameDev/pop-dash/refs/heads/main/favicon.png",
+      "bg": [
+        "#FF5CC8",
+        "#FFE14D"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "headline": "Go play<br>something <em>weird.</em>",
+  "socials": [
+    {
+      "text": "GitHub",
+      "href": "https://github.com/FallGameDev"
+    },
+    {
+      "text": "itch.io",
+      "href": "https://fallgamedev.itch.io"
+    },
+    {
+      "text": "Roblox",
+      "href": "https://www.roblox.com/users/5766102318/profile"
+    },
+    {
+      "text": "YouTube",
+      "href": "https://www.youtube.com/@FallGameDev"
+    }
+  ],
+  "copyright": "FallGameDev / Here Studios",
+  "tagline": "Made with HTML, CSS, JS and a lot of leaves."
+}

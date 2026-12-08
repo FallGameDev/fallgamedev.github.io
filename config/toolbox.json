@@ -1,0 +1,39 @@
+{
+  "uuid": "ddbd1437-87dd-4fd0-9620-67fd2112f938",
+  "type": "toolbox",
+  "label": "TOOLBOX",
+  "title": "Inventory",
+  "subtitle": "The tools I actually use. Hover a slot to inspect it.",
+  "items": [
+    {
+      "name": "HTML / CSS / JS",
+      "ico": "</>",
+      "tip": "Main weapon. Most of my games live in one HTML file you can play anywhere."
+    },
+    {
+      "name": "GameMaker",
+      "ico": "GM",
+      "tip": "GameMaker Studio 2. GML, platformer physics, and a lot of sprite wrangling."
+    },
+    {
+      "name": "Roblox Studio",
+      "ico": "[R]",
+      "tip": "Where the Eddie's games got a 3D life."
+    },
+    {
+      "name": "Rec Room/MeowNet",
+      "ico": "[|=)]",
+      "tip": "Easiest known and is fun. Even a stupid american republican with 67 GPA could understand it."
+    },
+    {
+      "name": "Supabase",
+      "ico": "DB",
+      "tip": "Logins, leaderboards, and chat for my web games."
+    },
+    {
+      "name": "AI APIs",
+      "ico": "*AI*",
+      "tip": "Hooked up Anthropic and OpenAI APIs in a few projects."
+    }
+  ]
+}
