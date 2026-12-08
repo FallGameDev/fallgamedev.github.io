@@ -1,0 +1,30 @@
+{
+  "_help": "Each tab shows its name in the top bar. Clicking it scrolls to the section whose json has the same uuid. 'file' is the json to load for that tab. Order here is the order on the page.",
+  "tabs": [
+    {
+      "name": "Games",
+      "uuid": "b5945232-5b2e-4753-b448-385d61c9276d",
+      "file": "config/games.json"
+    },
+    {
+      "name": "The Loop",
+      "uuid": "cf23ffe1-33ca-4abf-b683-2e48094a1a3a",
+      "file": "config/loop.json"
+    },
+    {
+      "name": "Toolbox",
+      "uuid": "ddbd1437-87dd-4fd0-9620-67fd2112f938",
+      "file": "config/toolbox.json"
+    },
+    {
+      "name": "About",
+      "uuid": "b90d8edf-5f80-4422-bfc7-f90d28c53a38",
+      "file": "config/about.json"
+    },
+    {
+      "name": "FAQ",
+      "uuid": "43237d7a-aa87-4ccf-ac88-2febe9b4a1ad",
+      "file": "config/faq.json"
+    }
+  ]
+}
