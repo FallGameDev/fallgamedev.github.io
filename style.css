@@ -17,6 +17,7 @@
   --gold:#ffd166;
   --moss:#8bbf6a;
   --sky:#6fb7ff;
+  --geen:#3bc444;
   --radius:14px;
   --display:"Bricolage Grotesque", system-ui, sans-serif;
   --pixel:"Silkscreen", monospace;
@@ -39,7 +40,7 @@ body{
   background-attachment:fixed;
 }
 a{color:inherit}
-::selection{background:var(--rust);color:#fff}
+::selection{background:var(--geen);color:#fff}
 
 /* Film grain overlay so flat colors feel less "default" */
 body::after{
@@ -85,7 +86,7 @@ header{
 }
 /* each letter drops in like a leaf */
 .title span{display:inline-block;opacity:0;transform:translateY(-60px) rotate(-12deg);animation:drop .8s cubic-bezier(.2,1.4,.4,1) forwards}
-.title .fall{color:var(--amber)}
+.title .fall{color:var(--geen)}
 @keyframes drop{to{opacity:1;transform:none}}
 
 .typer{
