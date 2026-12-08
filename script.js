@@ -18,10 +18,15 @@ const PROJECTS = [
     link:"https://fallgamedev.github.io/clicker", linkText:"Play it",
     art:"emoji", bg:["#2bd1c4","#127a74"] },
 
-  { title:"Bob AI", label:"HTML / JS + Supabase", status:"dev",
+  { title:"Bob AI", label:"HTML / JS + Supabase", status:"na",
     desc:"A no-download AI helper that answers from the PDFs and links you give it. Sign in and start asking.",
     link:"https://fallgamedev.github.io/bob-ai", linkText:"Try it",
     art:"bob", bg:["#4b5a6b","#1f2833"] },
+
+   { title:"Pop Dash", label:"HTML / JS + Supabase", status:"play",
+    desc:"A geometry dash clone with lots of new songs.",
+    link:"https://fallgamedev.github.io/pop-dash", linkText:"Play it",
+    art:"img", src:"https://raw.githubusercontent.com/FallGameDev/pop-dash/refs/heads/main/favicon.png", bg:["#FF5CC8","#FFE14D"] },
 ];
 
 // Faces the Clicker Game thumbnail cycles through (one every 2 seconds)
@@ -113,7 +118,7 @@ document.getElementById("ticker").innerHTML =
   [...TICKER, ...TICKER].map(t => `<span>${t}</span>`).join("");
 
 // Game cards
-const STATUS_TEXT = { play:"PLAYABLE", dev:"IN DEV", proto:"PROTOTYPE" };
+const STATUS_TEXT = { play:"PLAYABLE", dev:"IN DEV", proto:"PROTOTYPE", na:"Discontinued" };
 const gridEl = document.getElementById("grid");
 PROJECTS.forEach(p => {
   const card = document.createElement("article");
