@@ -221,6 +221,24 @@ h2{font-size:clamp(36px,6vw,64px);font-weight:800;letter-spacing:-.03em;line-hei
 .stat span{color:var(--muted)}
 .stat b{color:var(--ink);text-align:right}
 
+
+/* ---------- Contact form ---------- */
+.contact{display:grid;gap:18px;max-width:720px;background:var(--bg-2);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+.contact label{display:grid;gap:8px;font-family:var(--pixel);font-size:12px;color:var(--accent-2)}
+.contact input,.contact select,.contact textarea{
+  width:100%;font-family:var(--display);font-size:16px;color:var(--ink);
+  background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:13px 14px;
+  transition:border-color .2s, box-shadow .2s;
+}
+.contact textarea{min-height:160px;resize:vertical;line-height:1.5}
+.contact input:focus,.contact select:focus,.contact textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(59,196,68,.2)}
+.contact ::placeholder{color:var(--muted);opacity:.7}
+.contact .other-box[hidden]{display:none}
+.contact-actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.contact-status{font-family:var(--mono);font-size:13px;color:var(--muted)}
+.contact-status a{color:var(--accent)}
+.contact-status.err{color:var(--gold)}
+
 /* ---------- Footer ---------- */
 footer{border-top:1px solid var(--line);padding:70px 0 40px}
 .big-cta{font-size:clamp(40px,8vw,96px);font-weight:800;letter-spacing:-.04em;line-height:.95;margin-bottom:34px}
@@ -502,6 +520,59 @@ const RENDERERS = {
     return wrap;
   },
 
+
+  // ---- CONTACT: form that opens the visitor's email app (mailto) ----
+  contact(d){
+    // Escapes text so option names can not break the html
+    const esc = t => String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+    const form = el("form", "contact reveal");
+    form.innerHTML = `
+      <label>${esc(d.requestLabel || "Request")}
+        <select name="request" required>
+          ${(d.requestOptions || []).map(o => `<option value="${esc(o)}">${esc(o)}</option>`).join("")}
+        </select>
+      </label>
+      <!-- Shown only when the "other" option is picked so they can type their own request -->
+      <label class="other-box" hidden>${esc(d.otherPlaceholder || "Other")}
+        <input type="text" name="other" maxlength="80" placeholder="${esc(d.otherPlaceholder || "")}">
+      </label>
+      <label>${esc(d.subjectLabel || "Subject")}
+        <input type="text" name="subject" required maxlength="120" placeholder="${esc(d.subjectPlaceholder || "")}">
+      </label>
+      <label>${esc(d.messageLabel || "Message")}
+        <textarea name="message" required maxlength="1500" placeholder="${esc(d.messagePlaceholder || "")}"></textarea>
+      </label>
+      <div class="contact-actions">
+        <button class="btn btn-main" type="submit">${esc(d.buttonText || "Send")}</button>
+        <span class="contact-status" role="status"></span>
+      </div>`;
+
+    const select = form.elements.request;
+    const otherBox = form.querySelector(".other-box");
+    const otherInput = form.elements.other;
+    const status = form.querySelector(".contact-status");
+
+    // Show the type-your-own box only for the "other" choice
+    select.addEventListener("change", () => {
+      const isOther = select.value === d.otherOption;
+      otherBox.hidden = !isOther;
+      otherInput.required = isOther;
+      if (isOther) otherInput.focus();
+    });
+
+    form.addEventListener("submit", e => {
+      e.preventDefault();
+      // Use the typed request if "other" is chosen, otherwise the selected option
+      const isOther = select.value === d.otherOption;
+      const request = isOther ? otherInput.value.trim() : select.value;
+      const url = buildMailto(d.toEmail, request, form.elements.subject.value.trim(), form.elements.message.value.trim());
+      status.className = "contact-status";
+      status.innerHTML = `${esc(d.statusOpening || "")} ${esc(d.statusFallback || "")} <a href="mailto:${esc(d.toEmail)}">${esc(d.toEmail)}</a>`;
+      window.location.href = url;   // opens their email app with everything filled in
+    });
+    return form;
+  },
+
   // ---- FAQ: accordion using <details> ----
   faq(d){
     const list = el("div", "faq-list reveal");
@@ -518,6 +589,21 @@ const RENDERERS = {
     return list;
   },
 };
+
+
+/* ---------- Contact helper ---------- */
+// Builds the mailto link. The email body starts with "Subject: <request type>",
+// then the visitor's own subject and message. Line breaks are %0D%0A for email apps.
+function buildMailto(to, request, subject, message){
+  const body =
+    "Subject: " + request + "\r\n\r\n" +
+    "Title: " + subject + "\r\n\r\n" +
+    message.replace(/\r?\n/g, "\r\n");   // keep the visitor's line breaks
+  const mailSubject = request + ": " + subject;   // also shown in the subject line of the email
+  return "mailto:" + to +
+    "?subject=" + encodeURIComponent(mailSubject) +
+    "&body=" + encodeURIComponent(body);
+}
 
 // Builds a whole section: heading row plus the body from the matching renderer
 function buildSection(d, index){
@@ -812,7 +898,7 @@ function loop(){
 
 // Clicking empty space tries to grab a leaf near the pointer
 window.addEventListener("pointerdown", e => {
-  if (e.target.closest("a, button, .card, .slot, .what, .statcard, .faq")) return; // don't steal real clicks
+  if (e.target.closest("a, button, .card, .slot, .what, .statcard, .faq, .contact")) return; // don't steal real clicks
   const mx = e.clientX * DPR, my = e.clientY * DPR;
   let best = -1, bestD = 34 * DPR;
   leaves.forEach((l, i) => {
