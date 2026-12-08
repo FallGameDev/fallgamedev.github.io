@@ -20,12 +20,12 @@ const PROJECTS = [
 
   { title:"Bob AI", label:"HTML / JS + Supabase", status:"na",
     desc:"A no-download AI helper that answers from the PDFs and links you give it. Sign in and start asking.",
-    link:"https://fallgamedev.github.io/bob-ai", linkText:"Try it",
+    link:"https://fallgamedev.github.io/bob-ai", linkText:"Leaving soon.",
     art:"bob", bg:["#4b5a6b","#1f2833"] },
 
    { title:"Pop Dash", label:"HTML / JS + Supabase", status:"play",
     desc:"A geometry dash clone with lots of new songs.",
-    link:"https://fallgamedev.github.io/pop-dash", linkText:"Leaving soon.",
+    link:"https://fallgamedev.github.io/pop-dash", linkText:"Play it",
     art:"img", src:"https://raw.githubusercontent.com/FallGameDev/pop-dash/refs/heads/main/favicon.png", bg:["#FF5CC8","#FFE14D"] },
 ];
 
