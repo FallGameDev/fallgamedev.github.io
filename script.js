@@ -25,7 +25,7 @@ const PROJECTS = [
 
    { title:"Pop Dash", label:"HTML / JS + Supabase", status:"play",
     desc:"A geometry dash clone with lots of new songs.",
-    link:"https://fallgamedev.github.io/pop-dash", linkText:"Play it",
+    link:"https://fallgamedev.github.io/pop-dash", linkText:"Leaving soon.",
     art:"img", src:"https://raw.githubusercontent.com/FallGameDev/pop-dash/refs/heads/main/favicon.png", bg:["#FF5CC8","#FFE14D"] },
 ];
 
@@ -37,6 +37,7 @@ const TOOLS = [
   { name:"HTML / CSS / JS", ico:"</>", tip:"Main weapon. Most of my games live in one HTML file you can play anywhere." },
   { name:"GameMaker", ico:"GM", tip:"GameMaker Studio 2. GML, platformer physics, and a lot of sprite wrangling." },
   { name:"Roblox Studio", ico:"[R]", tip:"Where the Eddie's games got a 3D life." },
+  { name:"Rec Room/MeowNet", ico:"[|=)]", tip:"Easiest known and is fun. Even a stupid american republican with 67 GPA could understand it." },
   { name:"Supabase", ico:"DB", tip:"Logins, leaderboards, and chat for my web games." },
   { name:"AI APIs", ico:"*AI*", tip:"Hooked up Anthropic and OpenAI APIs in a few projects." },
 ];
@@ -48,7 +49,7 @@ const TICKER = ["GAMEMAKER","ROBLOX","HTML / CSS / JS","SUPABASE","AI APIS","BON
 const TYPED_LINES = [
   "I make <b>browser games</b>.",
   "I remake games to learn <b>how they work</b>.",
-  "I record myself <b>raging</b> at games.",
+  "I record myself <b>playinh</b> games.",
   "I ship. <b>Eventually.</b>",
 ];
 
