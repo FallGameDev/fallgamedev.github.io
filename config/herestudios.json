@@ -1,0 +1,34 @@
+{
+  "_help": "In a stat value, {{tools}} becomes the number of toolbox items and {{leaves}} becomes the live leaf score.",
+  "uuid": "e8af734a-fb58-447b-a30f-9b92c8ebcfc8",
+  "type": "here",
+  "label": "HERE STUDIOS",
+  "title": "Here Studios",
+  "subtitle": "Game Dev Studio",
+  "paragraphs": [
+    "Here Studios is a game studio I manage whenever my team helps me (nobody :() and when I make big games!",
+    "We used to go by 'Dirty Studios' but people kept thinking \"is that a nsfw game studio?\", So I changed it! The name took a while to think huh.",
+    "Why <i>Here Studios?</i> I picked it because its a local game studio or <b>on your computer</b> and I got inspiration from the 'Here School' in baldi's basics."
+  "stats": [
+    {
+      "label": "Established",
+      "value": "2026"
+    },
+    {
+      "label": "Origin Establishment",
+      "value": "2023"
+    },
+    {
+      "label": "Games Made",
+      "value": "8"
+    },
+    {
+      "label": "Team",
+      "value": "NotSplash, Foodisgood2421 (Wildcard Studios), FallGameDev"
+    },
+    {
+      "label": "Bugs fixed",
+      "value": "maybe"
+    }
+  ]
+}
