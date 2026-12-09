@@ -1,7 +1,7 @@
 {
   "_help": "In a stat value, {{tools}} becomes the number of toolbox items and {{leaves}} becomes the live leaf score.",
   "uuid": "e8af734a-fb58-447b-a30f-9b92c8ebcfc8",
-  "type": "here",
+  "type": "about",
   "label": "HERE STUDIOS",
   "title": "Here Studios",
   "subtitle": "Game Dev Studio",
@@ -9,6 +9,7 @@
     "Here Studios is a game studio I manage whenever my team helps me (nobody :() and when I make big games!",
     "We used to go by 'Dirty Studios' but people kept thinking \"is that a nsfw game studio?\", So I changed it! The name took a while to think huh.",
     "Why <i>Here Studios?</i> I picked it because its a local game studio or <b>on your computer</b> and I got inspiration from the 'Here School' in baldi's basics."
+  ],
   "stats": [
     {
       "label": "Established",
