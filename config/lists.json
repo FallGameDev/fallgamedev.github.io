@@ -30,6 +30,11 @@
       "name": "Contact",
       "uuid": "959fec49-d3fc-4038-a5bf-9b612cdf862d",
       "file": "config/contact.json"
+    },
+    {
+      "name": "Here Studios",
+      "uuid": "e8af734a-fb58-447b-a30f-9b92c8ebcfc8",
+      "file": "config/herestudios.json"
     }
   ]
 }
