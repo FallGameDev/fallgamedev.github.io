@@ -243,6 +243,16 @@ h2{font-size:clamp(36px,6vw,64px);font-weight:800;letter-spacing:-.03em;line-hei
 footer{border-top:1px solid var(--line);padding:70px 0 40px}
 .big-cta{font-size:clamp(40px,8vw,96px);font-weight:800;letter-spacing:-.04em;line-height:.95;margin-bottom:34px}
 .big-cta em{font-style:normal;color:var(--accent)}
+/* Flipping word in the footer headline.
+   The wrapper keeps the 3D perspective, the inner word does the flipping. */
+.big-cta .flip-wrap{display:inline-block;perspective:600px}
+.big-cta .flip-word{
+  display:inline-block;transform-origin:50% 100%;   /* hinge at the bottom so it flips UP */
+  transition:transform .35s cubic-bezier(.5,0,.75,0), opacity .35s;
+  will-change:transform;
+}
+.big-cta .flip-word.out{transform:rotateX(90deg);opacity:0}   /* flipped away (top edge tips back) */
+.big-cta .flip-word.pre{transform:rotateX(-90deg);opacity:0;transition:none} /* waiting below, ready to flip in */
 .socials{display:flex;gap:12px;flex-wrap:wrap}
 .foot-bottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:60px;font-family:var(--mono);font-size:13px;color:var(--muted)}
 
@@ -761,6 +771,52 @@ function buildFooter(f){
         <span>${f.tagline || ""}</span>
       </div>
     </div>`;
+
+  startFooterFlip(foot.querySelector(".big-cta em"));
+}
+
+/* =========================================================
+   FOOTER WORD FLIPPER
+   Takes the highlighted word in "Go play something <em>weird.</em>"
+   and flips it up to a new word every few seconds.
+   ========================================================= */
+const FLIP_WORDS = ["Weird", "Fun", "Creative", "Silly", "Amazing", "stainless steel metal cube"];
+
+function startFooterFlip(em){
+  if (!em) return;
+
+  // Wrap the word so it can flip on its own, and keep the period outside the flip
+  em.innerHTML = '<span class="flip-wrap"><span class="flip-word"></span></span>.';
+  const word = em.querySelector(".flip-word");
+  let i = 0;
+  word.textContent = FLIP_WORDS[0];
+
+  // People who prefer less motion get a plain text swap, no flipping
+  const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function next(){
+    i = (i + 1) % FLIP_WORDS.length;
+
+    if (calm){
+      word.textContent = FLIP_WORDS[i];
+      return;
+    }
+
+    // Step 1: flip the old word up and away
+    word.classList.add("out");
+
+    setTimeout(() => {
+      // Step 2: swap the text while it is hidden, and park the new word below
+      word.textContent = FLIP_WORDS[i];
+      word.classList.remove("out");
+      word.classList.add("pre");
+      void word.offsetWidth;            // force a reflow so the browser registers the "pre" state
+      // Step 3: release it so the new word flips up into place
+      word.classList.remove("pre");
+    }, 350);                            // matches the .35s CSS transition
+  }
+
+  setInterval(next, 2400);              // time between flips
 }
 
 /* =========================================================
