@@ -9,7 +9,7 @@
     "play": "PLAYABLE",
     "dev": "IN DEV",
     "proto": "PROTOTYPE",
-    "na": "Discontinued"
+    "na": "Discontinued",
     "idk": "???"
   },
   "clickerFaces": [
