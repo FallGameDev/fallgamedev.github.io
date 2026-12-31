@@ -301,14 +301,43 @@ footer{border-top:1px solid var(--line);padding:70px 0 40px}
   </nav>
 </header>
 <main class="lost wrap">
-  <h1>404</h1>
-  <h2>Page not found</h2>
-  <p>u think u sneaky going to fake links? nuh uh. im in charge here, YOUR at fallgamedev.com :P</p>
+  <h1 id="code">404</h1>
+  <h2 id="title">Page not found</h2>
+  <p id="text">u think u sneaky going to fake links? nuh uh. im in charge here, YOUR at fallgamedev.com :P</p>
   <div class="hero-actions">
     <a class="btn btn-main" href="/">Go home</a>
     <button class="btn btn-ghost" onclick="history.back()">Go back</button>
   </div>
 </main>
+<script>
+/* ===== Messages picked from the broken link =====
+   Checked top to bottom, first match wins.
+   To add one: [ pattern, big code, heading, text ]
+   If nothing matches, the normal 404 stays. */
+const RULES = [
+  [/porn|hentai|xxx|nsfw|onlyfans|(^|[^a-z])(sex|nude|nudes|18\+)([^a-z]|$)/, "🤨", "R U ok?", "bro what were you looking for. go back home."],
+  [/(^|\/)games?(\/|\.|$)/, "676", "Not right Here!", "my games are on the home page or github."],
+  [/admin|wp-login|\.env|\.git|\.php|config/, "🕵️", "Nice try, hacker", "there is no secret control panel over here."],
+  [/login|signin|signup|account/, "🔑", "No login here", "the home page does not need an account."],
+  [/secret|private|password/, "🤫", "What secret?", "i know nothing. nothing at all."],
+  [/youtube|video|stream/, "📺", "Wrong channel", "the videos are on YouTube at @FallGameDev."],
+  [/roblox/, "🧱", "Block not found", "my Roblox stuff is linked from the home page."],
+  [/free|robux|vbucks|hack|cheat/, "🚫", "No freebies", "nothing free is hiding at this link."],
+  [/aidan|nick/, "👀", "Looking for someone?", "nobody is at this exact link."]
+];
+
+// games.something.com counts the same as /games
+let link = location.hostname.replace(/^www\./, "") + location.pathname;
+try { link = decodeURIComponent(link); } catch (e) {}   // keep the raw link if it is badly encoded
+const hit = RULES.find(rule => rule[0].test(link.toLowerCase()));
+if (hit) {
+  const [, code, title, text] = hit;
+  document.getElementById("code").textContent = code;
+  document.getElementById("title").textContent = title;
+  document.getElementById("text").textContent = text;
+  document.title = title + " | FallGameDev";
+}
+</script>
 <script>
 // Leaf colors by season [main, dark], same values as config/seasons.json
 const COLORS = {
