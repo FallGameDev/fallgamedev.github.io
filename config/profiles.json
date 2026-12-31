@@ -1,0 +1,16 @@
+{
+  "aidan": {
+    "name": "Aidan",
+    "alias": "FallGameDev",
+    "uuid": "550e8400-e29b-41d4-a716-446655440000",
+    "bio": "Indie game creator and developer at FallGameDev. Its all fun and games!",
+    "image": "yt3.googleusercontent.com/CM6zoUK8PITvO4ZTqBtYRkEZsvgolVUKogsiXSDqUi49xmZZI7737zAxyuUKdJUh4RxRmfpj=s160-c-k-c0x00ffffff-no-rj"
+  },
+  "nick": {
+    "name": "Nick",
+    "alias": "Nick origins PLUS",
+    "uuid": "6ba7b810-9dad-11d1-80b4-00c04fd430c8",
+    "bio": "Sup? I’m Nick, I’m cool and I like YouTube :)",
+    "image": "yt3.googleusercontent.com/Tl0dbduieaN2L_swjItDcneAvGzNzRyweK-Sk4NmUqgePdnewqkpix3GqyR4Ma3pCqfpL5tT=s160-c-k-c0x00ffffff-no-rj"
+  }
+}
