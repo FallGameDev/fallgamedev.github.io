@@ -1,5 +1,358 @@
-u think u sneaky going to fake links? nuh uh
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>404 | FallGameDev</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=JetBrains+Mono:wght@400;600&family=Silkscreen&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   THEME TOKENS
+   "Night forest arcade": deep green-black background, green
+   accents, soft cream-green text.
+   Change these to re-skin the whole site.
+   ========================================================= */
+:root{
+  --bg:#0a110c;          /* page background, deep forest black */
+  --bg-2:#111b14;        /* raised surfaces */
+  --bg-3:#18251c;        /* cards on hover, slots */
+  --line:#25382b;        /* thin borders */
+  --ink:#eaf5e6;        /* main text, pale mint cream */
+  --muted:#8fa896;       /* secondary text */
+  --accent:#3bc444;      /* main green (buttons, links, highlights) */
+  --accent-2:#2f9e44;    /* deeper green (labels, ticker stars) */
+  --accent-3:#b8f06a;    /* lime (hover states, leaf counter) */
+  --moss:#8bbf6a;        /* "playable" status */
+  --gold:#ffd166;        /* "in dev" status */
+  --sky:#6fb7ff;         /* "prototype" status */
+  --on-accent:#06180b;   /* dark text that sits on top of green */
+  --radius:14px;
+  --display:"Bricolage Grotesque", system-ui, sans-serif;
+  --pixel:"Silkscreen", monospace;
+  --mono:"JetBrains Mono", ui-monospace, monospace;
+}
 
-im in charge here YOUR at fallgamedev.com
+/* ---------- Base reset ---------- */
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--display);
+  line-height:1.55;
+  overflow-x:hidden;
+  /* soft green glow at the top like northern lights fading out */
+  background-image:
+    radial-gradient(1200px 600px at 80% -10%, rgba(59,196,68,.16), transparent 60%),
+    radial-gradient(900px 500px at -10% 20%, rgba(184,240,106,.07), transparent 60%);
+  background-attachment:fixed;
+}
+a{color:inherit}
+::selection{background:var(--accent);color:var(--on-accent)}
 
-:P
+/* Film grain overlay so flat colors feel less "default" */
+body::after{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.06;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* The falling leaves live on this canvas behind everything */
+#leaves{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+main,header,footer{position:relative;z-index:1}
+
+.wrap{width:min(1120px, 100% - 32px);margin-inline:auto}
+
+/* Shown if the json files fail to load (for example opening the file directly) */
+.load-error{
+  margin:90px auto;max-width:640px;padding:22px 26px;border:1px solid var(--line);
+  border-radius:var(--radius);background:var(--bg-2);font-family:var(--mono);font-size:14px;color:var(--ink);
+}
+.load-error b{color:var(--accent-3)}
+
+/* ---------- Navigation ---------- */
+header{
+  position:sticky;top:0;z-index:50;
+  backdrop-filter:blur(10px);
+  background:rgba(10,17,12,.7);
+  border-bottom:1px solid var(--line);
+}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--pixel);font-size:15px;letter-spacing:.5px}
+.logo canvas{width:28px;height:28px;image-rendering:pixelated}
+.nav-links{display:flex;gap:26px;list-style:none}
+.nav-links a{text-decoration:none;color:var(--muted);font-size:15px;font-weight:600;transition:color .2s}
+.nav-links a:hover,.nav-links a.active{color:var(--accent)}
+
+/* Leaf counter: the secret mini game score */
+.leaf-count{
+  font-family:var(--pixel);font-size:12px;color:var(--accent-3);
+  border:1px solid var(--line);padding:6px 10px;border-radius:999px;
+  background:var(--bg-2);white-space:nowrap;transition:transform .15s;
+}
+.leaf-count{display:inline-flex;align-items:center;gap:8px}
+.leaf-count canvas{width:16px;height:16px;image-rendering:pixelated}
+.leaf-count.bump{transform:scale(1.18)}
+
+/* ---------- Hero ---------- */
+.hero{min-height:calc(100vh - 64px);display:grid;align-content:center;padding:60px 0 80px}
+@keyframes blink{50%{opacity:.25}}
+
+.title{
+  font-size:clamp(56px, 12vw, 156px);
+  font-weight:800;line-height:.9;letter-spacing:-.04em;
+}
+/* each letter drops in like a leaf */
+.title span{display:inline-block;opacity:0;transform:translateY(-60px) rotate(-12deg);animation:drop .8s cubic-bezier(.2,1.4,.4,1) forwards}
+.title .fall{color:var(--accent)}
+@keyframes drop{to{opacity:1;transform:none}}
+
+.typer{
+  margin-top:26px;font-family:var(--mono);font-size:clamp(16px,2.3vw,22px);color:var(--muted);min-height:1.6em;
+}
+.typer b{color:var(--ink);font-weight:600}
+.caret{display:inline-block;width:.6em;height:1.1em;background:var(--accent);vertical-align:-3px;margin-left:3px;animation:blink 1s steps(1) infinite}
+
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:38px}
+.btn{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:14px 22px;border-radius:999px;text-decoration:none;font-weight:600;font-size:16px;
+  transition:transform .2s, background .2s, border-color .2s;cursor:pointer;border:0;font-family:inherit;
+}
+.btn-main{background:var(--accent);color:var(--on-accent)}
+.btn-main:hover{background:var(--accent-3);transform:translateY(-2px)}
+.btn-ghost{border:1px solid var(--line);color:var(--ink);background:transparent}
+.btn-ghost:hover{border-color:var(--accent);transform:translateY(-2px)}
+
+.hint{margin-top:56px;font-family:var(--mono);font-size:13px;color:var(--muted);opacity:.8}
+.hint kbd{font-family:var(--pixel);font-size:11px;color:var(--accent-3)}
+
+/* ---------- Scrolling engine ticker ---------- */
+.ticker{border-block:1px solid var(--line);background:var(--bg-2);overflow:hidden;padding:16px 0}
+.ticker-track{display:flex;gap:48px;width:max-content;animation:scroll 32s linear infinite;font-family:var(--pixel);font-size:14px;color:var(--muted)}
+.ticker-track span::after{content:"\2726";margin-left:48px;color:var(--accent-2)}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* ---------- Section headings ---------- */
+section{padding:110px 0}
+/* leaves room for the sticky top bar when a tab scrolls to a section */
+section[id]{scroll-margin-top:64px}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:40px}
+.sec-label{font-family:var(--pixel);font-size:12px;color:var(--accent-2);margin-bottom:10px}
+h2{font-size:clamp(36px,6vw,64px);font-weight:800;letter-spacing:-.03em;line-height:1}
+.sec-sub{color:var(--muted);max-width:420px}
+
+/* ---------- Game cards ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
+.card{
+  background:var(--bg-2);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  display:flex;flex-direction:column;
+  transition:transform .25s ease, border-color .25s, box-shadow .25s;
+  transform-style:preserve-3d;will-change:transform;
+}
+.card:hover{border-color:var(--accent);box-shadow:0 20px 50px -20px rgba(59,196,68,.35)}
+.thumb{position:relative;aspect-ratio:16/10;display:grid;place-items:center;overflow:hidden}
+/* Image art: pinned to the bottom edge of the thumbnail */
+.thumb .art-img{position:absolute;bottom:0;left:50%;height:90%;transform:translateX(-50%);transform-origin:50% 100%;transition:transform .3s;filter:drop-shadow(0 6px 10px rgba(0,0,0,.3))}
+.card:hover .thumb .art-img{transform:translateX(-50%) scale(1.06)}
+/* Clicker: big emoji that swaps every 2 seconds */
+.thumb .art-emoji{font-size:clamp(64px,9vw,96px);line-height:1;filter:drop-shadow(0 8px 0 rgba(0,0,0,.25));transition:transform .3s}
+.thumb .art-emoji.pop{animation:pop .4s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{0%{transform:scale(.4) rotate(-15deg)}100%{transform:none}}
+.card:hover .thumb .art-emoji{transform:translateY(-6px) scale(1.06)}
+/* Bob AI: Times New Roman B inside a little neural network */
+.thumb .art-bob{width:92%;height:auto;transition:transform .3s}
+.card:hover .thumb .art-bob{transform:scale(1.04)}
+.art-bob line{stroke:rgba(255,255,255,.28);stroke-width:1}
+.art-bob circle{fill:#2bd1c4;stroke:#fff;stroke-width:1.2;animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{fill:#cfd8e3;opacity:.55}}
+.art-bob text{font-family:"Times New Roman",Times,serif;font-size:72px;fill:#fff;text-anchor:middle;dominant-baseline:central}
+/* little pixel grid texture on thumbnails */
+.thumb::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(0,0,0,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.08) 1px,transparent 1px);background-size:12px 12px;pointer-events:none}
+.status{position:absolute;top:12px;left:12px;font-family:var(--pixel);font-size:10px;padding:5px 8px;border-radius:6px;background:rgba(10,17,12,.85);z-index:1}
+.status.play{color:var(--moss)} .status.dev{color:var(--gold)} .status.proto{color:var(--sky)} .status.na{color:var(--muted)}
+.card-body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.engine{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.card h3{font-size:22px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.card p{color:var(--muted);font-size:15px;flex:1}
+.card-link{margin-top:6px;font-weight:600;font-size:14px;color:var(--accent);text-decoration:none;display:inline-flex;gap:6px;align-items:center}
+.card-link:hover{gap:10px}
+.card-link.off{color:var(--muted);pointer-events:none}
+
+/* ---------- The Loop cards ---------- */
+.whatgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.what{background:var(--bg-2);border:1px solid var(--line);border-radius:var(--radius);padding:28px;display:flex;flex-direction:column;gap:10px;transition:border-color .2s, transform .2s}
+.what:hover{border-color:var(--accent);transform:translateY(-4px)}
+.what-num{font-family:var(--pixel);font-size:12px;color:var(--accent-2)}
+.what h3{font-size:26px;font-weight:800;letter-spacing:-.02em}
+.what p{color:var(--muted);font-size:15px;flex:1}
+
+/* ---------- Toolbox: inventory style ---------- */
+.inventory{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.slot{
+  position:relative;background:var(--bg-2);border:1px solid var(--line);border-radius:12px;
+  padding:18px 14px;text-align:center;cursor:default;transition:transform .2s,border-color .2s;
+}
+.slot:hover{transform:translateY(-4px)}
+.slot .ico{font-family:var(--pixel);font-size:26px;line-height:1;margin-bottom:12px;display:block}
+.slot strong{display:block;font-size:15px}
+.slot .tip{
+  position:absolute;left:50%;bottom:calc(100% + 10px);transform:translateX(-50%) translateY(6px);
+  width:200px;background:var(--ink);color:var(--bg);font-size:13px;padding:10px 12px;border-radius:10px;
+  opacity:0;pointer-events:none;transition:all .2s;z-index:5;font-family:var(--mono);text-align:left;
+}
+.slot:hover .tip{opacity:1;transform:translateX(-50%)}
+/* every slot uses the green accent */
+.slot .ico{color:var(--accent)}
+.slot:hover{border-color:var(--accent)}
+
+/* ---------- About ---------- */
+.about{display:grid;grid-template-columns:1.4fr 1fr;gap:50px;align-items:start}
+.about p{font-size:clamp(18px,2vw,22px);color:var(--muted);margin-bottom:18px}
+.about p b{color:var(--ink)}
+.statcard{background:var(--bg-2);border:1px solid var(--line);border-radius:var(--radius);padding:8px 22px}
+.stat{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px dashed var(--line);font-family:var(--mono);font-size:14px}
+.stat:last-child{border-bottom:0}
+.stat span{color:var(--muted)}
+.stat b{color:var(--ink);text-align:right}
+
+
+/* ---------- Contact form ---------- */
+.contact{display:grid;gap:18px;max-width:720px;background:var(--bg-2);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+.contact label{display:grid;gap:8px;font-family:var(--pixel);font-size:12px;color:var(--accent-2)}
+.contact input,.contact select,.contact textarea{
+  width:100%;font-family:var(--display);font-size:16px;color:var(--ink);
+  background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:13px 14px;
+  transition:border-color .2s, box-shadow .2s;
+}
+.contact textarea{min-height:160px;resize:vertical;line-height:1.5}
+.contact input:focus,.contact select:focus,.contact textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(59,196,68,.2)}
+.contact ::placeholder{color:var(--muted);opacity:.7}
+.contact .other-box[hidden]{display:none}
+.contact-actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.contact-status{font-family:var(--mono);font-size:13px;color:var(--muted)}
+.contact-status a{color:var(--accent)}
+.contact-status.err{color:var(--gold)}
+
+/* ---------- Footer ---------- */
+footer{border-top:1px solid var(--line);padding:70px 0 40px}
+.big-cta{font-size:clamp(40px,8vw,96px);font-weight:800;letter-spacing:-.04em;line-height:.95;margin-bottom:34px}
+.big-cta em{font-style:normal;color:var(--accent)}
+/* Flipping word in the footer headline.
+   The wrapper keeps the 3D perspective, the inner word does the flipping. */
+.big-cta .flip-wrap{display:inline-block;perspective:600px}
+.big-cta .flip-word{
+  display:inline-block;transform-origin:50% 100%;   /* hinge at the bottom so it flips UP */
+  transition:transform .35s cubic-bezier(.5,0,.75,0), opacity .35s;
+  will-change:transform;
+}
+.big-cta .flip-word.out{transform:rotateX(90deg);opacity:0}   /* flipped away (top edge tips back) */
+.big-cta .flip-word.pre{transform:rotateX(-90deg);opacity:0;transition:none} /* waiting below, ready to flip in */
+.socials{display:flex;gap:12px;flex-wrap:wrap}
+.foot-bottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:60px;font-family:var(--mono);font-size:13px;color:var(--muted)}
+
+/* ---------- Scroll reveal ---------- */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s, transform .8s}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- FAQ accordion ---------- */
+.faq-list{display:grid;gap:12px;max-width:820px}
+.faq{background:var(--bg-2);border:1px solid var(--line);border-radius:var(--radius);transition:border-color .2s}
+.faq[open],.faq:hover{border-color:var(--accent)}
+.faq summary{
+  list-style:none;cursor:pointer;padding:20px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px;
+  font-size:19px;font-weight:600;
+}
+.faq summary::-webkit-details-marker{display:none}
+/* plus sign that turns into an x when open */
+.faq summary::after{content:"+";font-family:var(--pixel);font-size:20px;color:var(--accent);transition:transform .25s;flex-shrink:0}
+.faq[open] summary::after{transform:rotate(45deg)}
+.faq p{padding:0 24px 22px;color:var(--muted);font-size:16px}
+.faq p a{color:var(--accent)}
+/* a question with an "openQ" gets LOUD when opened */
+.faq.loud[open] summary{color:var(--accent-3);font-family:var(--pixel);font-size:16px;animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-4px)}50%{transform:translateX(4px)}75%{transform:translateX(-2px)}}
+
+/* ---------- Phones and small tablets ---------- */
+@media (max-width:820px){
+  .nav-links{display:none}
+  .whatgrid,.about{grid-template-columns:1fr}
+  section{padding:80px 0}
+}
+
+/* Respect people who turn off animations in their device settings */
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms !important;transition-duration:.01ms !important}
+  .reveal{opacity:1;transform:none}
+}
+
+/* ---------- 404 only ---------- */
+.lost{min-height:calc(100vh - 64px);display:grid;align-content:center;padding:60px 0}
+.lost h1{font-size:clamp(110px,28vw,300px);font-weight:800;letter-spacing:-.05em;line-height:.9;color:var(--accent)}
+.lost h2{margin:18px 0 14px}
+.lost p{color:var(--muted);max-width:48ch;font-size:18px}
+</style>
+</head>
+<body>
+<canvas id="leaves"></canvas>
+<header>
+  <nav class="nav wrap">
+    <a href="/" class="logo"><canvas id="logoLeaf" width="8" height="8"></canvas><span>FallGameDev</span></a>
+  </nav>
+</header>
+<main class="lost wrap">
+  <h1>404</h1>
+  <h2>Page not found</h2>
+  <p>u think u sneaky going to fake links? nuh uh. im in charge here, YOUR at fallgamedev.com :P</p>
+  <div class="hero-actions">
+    <a class="btn btn-main" href="/">Go home</a>
+    <button class="btn btn-ghost" onclick="history.back()">Go back</button>
+  </div>
+</main>
+<script>
+// Leaf colors by season [main, dark], same values as config/seasons.json
+const COLORS = {
+  spring: [["#7ddf64","#2d7a2a"],["#a8e86b","#3a8a2c"],["#4fc96b","#1f6b36"],["#c5f08a","#4c8f2a"]],
+  summer: [["#c6e03a","#5c7a12"],["#b5d334","#4d6b10"],["#d9e860","#6b8512"],["#a3c93a","#456010"]],
+  fall:   [["#ffb347","#8a3e12"],["#e2572b","#6b200f"],["#c7362f","#5a1410"],["#ffd166","#8a6012"]],
+  winter: [["#ffffff","#9fb8d0"],["#e8f1fa","#8aa3bd"],["#f4f8fc","#a9bdd1"],["#d6e4f0","#7d97b0"]]
+};
+// Month in Eastern time picks the season
+const month = Number(new Date().toLocaleString("en-US", { timeZone: "America/New_York", month: "numeric" }));
+const palette = COLORS[month === 12 || month < 3 ? "winter" : month < 6 ? "spring" : month < 9 ? "summer" : "fall"];
+
+// The 8x8 pixel leaf from the main page
+const LEAF = ["....aa..","...aaaa.","..aaaaaa",".aaabaaa","aaabaaa.",".abaaa..","b.aa....","........"];
+function drawLeaf(c, x, y, size, [main, dark]) {
+  LEAF.forEach((row, r) => [...row].forEach((ch, col) => {
+    if (ch === ".") return;
+    c.fillStyle = ch === "a" ? main : dark;
+    c.fillRect(x + col * size, y + r * size, size, size);
+  }));
+}
+drawLeaf(document.getElementById("logoLeaf").getContext("2d"), 0, 0, 1, palette[0]);
+
+// Falling leaves in the background
+const cvs = document.getElementById("leaves"), ctx = cvs.getContext("2d");
+function resize() { cvs.width = innerWidth; cvs.height = innerHeight; }
+addEventListener("resize", resize);
+resize();
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const leaves = Array.from({ length: Math.round(Math.min(38, innerWidth / 34)) }, (_, i) => ({
+  x: Math.random() * innerWidth, y: Math.random() * innerHeight,
+  speed: 0.4 + Math.random() * 0.8, phase: Math.random() * 6, color: i % 4
+}));
+function loop() {
+  ctx.clearRect(0, 0, cvs.width, cvs.height);
+  ctx.globalAlpha = 0.85;
+  for (const l of leaves) {
+    if (!still) { l.y += l.speed; l.phase += 0.02; l.x += Math.sin(l.phase) * 0.6; }
+    if (l.y > cvs.height) { l.y = -30; l.x = Math.random() * cvs.width; }
+    drawLeaf(ctx, Math.round(l.x), Math.round(l.y), 3, palette[l.color]);
+  }
+  if (!still) requestAnimationFrame(loop);
+}
+loop();
+</script>
+</body>
+</html>
